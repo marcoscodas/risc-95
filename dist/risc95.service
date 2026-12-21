@@ -18,6 +18,8 @@ StandardInput=tty
 StandardOutput=journal
 StandardError=journal
 Environment=RISC95_LOG=info
+# systemd's default PATH lacks the games directories, so their Start menu entries would do nothing.
+Environment=PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games
 UtmpIdentifier=tty1
 ExecStart=/usr/local/bin/risc95 --backend drm
 Restart=on-failure
