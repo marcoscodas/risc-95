@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+members = ["risc95", "risc95-ui", "webroute", "risc95-settings", "risc95-client", "risc95-write", "risc95-commander"]
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+license = "MIT"
+repository = "https://github.com/marcoscodas/risc-95"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true

@@ -1,0 +1,6 @@
+target/
+target-snapshots/
+vendor-ref/
+notes/
+.claude-logs/
+__pycache__/

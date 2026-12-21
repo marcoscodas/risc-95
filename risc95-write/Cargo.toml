@@ -1,0 +1,22 @@
+[package]
+name = "risc95-write"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "risc95_write"
+path = "src/lib.rs"
+
+[[bin]]
+name = "risc95-write"
+path = "src/main.rs"
+
+[dependencies]
+risc95-client = { path = "../risc95-client" }
+risc95-ui = { path = "../risc95-ui" }
+fontdue = "0.9"
+pulldown-cmark = { version = "0.12", default-features = false, features = ["html"] }
+ropey = "1"
+toml_edit = "0.22"

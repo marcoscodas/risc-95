@@ -1,0 +1,19 @@
+[package]
+name = "risc95-commander"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "risc95_commander"
+path = "src/lib.rs"
+
+[[bin]]
+name = "risc95-commander"
+path = "src/main.rs"
+
+[dependencies]
+risc95-client = { path = "../risc95-client" }
+risc95-ui = { path = "../risc95-ui" }
+libc = "0.2"

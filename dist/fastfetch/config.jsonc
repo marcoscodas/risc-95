@@ -1,0 +1,28 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file-raw",
+    "source": "/usr/local/share/risc95/logo.ans",
+    "width": 40,
+    "height": 20,
+    "padding": { "top": 0, "left": 1, "right": 3 }
+  },
+  "display": { "separator": "  ", "color": { "keys": "yellow", "title": "yellow" } },
+  "modules": [
+    "title",
+    "separator",
+    { "type": "custom", "key": "Desktop", "format": "RISC-95 (Wayland)" },
+    { "type": "os", "key": "OS" },
+    { "type": "host", "key": "Board" },
+    { "type": "cpu", "key": "CPU" },
+    { "type": "command", "key": "ISA", "text": "awk -F': *' '/^isa/ {print $2; exit}' /proc/cpuinfo | cut -d_ -f1" },
+    { "type": "custom", "key": "GPU", "format": "PowerVR A-Series AXM-8-256" },
+    { "type": "memory", "key": "Memory" },
+    { "type": "kernel", "key": "Kernel" },
+    { "type": "display", "key": "Display" },
+    { "type": "packages", "key": "Packages" },
+    { "type": "uptime", "key": "Uptime" },
+    "break",
+    "colors"
+  ]
+}

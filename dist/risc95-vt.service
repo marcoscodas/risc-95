@@ -1,0 +1,7 @@
+[Unit]
+Description=Make tty1 the active VT for RISC-95
+# chvt runs in its own unit: run from risc95.service it inherits tty1 as its terminal and gets SIGHUP.
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/chvt 1

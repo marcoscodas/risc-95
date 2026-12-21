@@ -1,0 +1,31 @@
+[package]
+name = "risc95"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+smithay = { version = "=0.7.1", default-features = false, features = [
+    "backend_egl",
+    "backend_gbm",
+    "backend_drm",
+    "backend_libinput",
+    "backend_udev",
+    "backend_session_libseat",
+    "renderer_gl",
+    "wayland_frontend",
+    "desktop",
+] }
+risc95-ui = { path = "../risc95-ui" }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+png = "0.17"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+libc = "0.2"
+# For protocols/wayland-drm.xml.
+wayland-scanner = "0.31"
+wayland-backend = "0.3"

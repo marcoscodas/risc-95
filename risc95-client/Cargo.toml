@@ -1,0 +1,12 @@
+[package]
+name = "risc95-client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+rustix = { version = "1", features = ["fs", "event", "pipe"] }
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client"] }
+xkbcommon-dl = "0.4"

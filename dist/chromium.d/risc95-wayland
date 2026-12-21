@@ -1,0 +1,6 @@
+# Installed by RISC-95 to /etc/chromium.d/risc95-wayland (sourced by /usr/bin/chromium).
+# RISC-95 has no XWayland: under a Wayland-only session Chromium must use the Wayland backend.
+# With DISPLAY set (the old X11 desktop) nothing changes.
+if [ -n "$WAYLAND_DISPLAY" ] && [ -z "$DISPLAY" ]; then
+  CHROMIUM_FLAGS="$CHROMIUM_FLAGS --ozone-platform=wayland"
+fi

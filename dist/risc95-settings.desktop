@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Comment=Wallpaper, clock, keyboard layout and browser
+Exec=/usr/local/bin/risc95-settings
+Icon=preferences-desktop
+Terminal=false
+Categories=Settings;

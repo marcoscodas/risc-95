@@ -1,0 +1,60 @@
+# RISC-95 config. install.sh copies this to ~/.config/risc95/risc95.toml when that file is absent.
+# Values shown are the defaults. Unknown keys and sections are ignored.
+
+# Terminal started by Ctrl+Alt+T.
+terminal = "foot"
+
+# Browser launched from the start menu and by "risc95 ctl launch".
+browser = "webroute"
+
+[taskbar]
+# Shown at the top of the start menu: desktop-file ids ("foot.desktop") or commands ("foot -e htop").
+pinned = []
+
+[theme]
+# Desktop background colour.
+desktop = "#2f5d62"
+# Picture behind the windows: a PNG or JPEG path ("~/" works). Empty means colour only.
+wallpaper = ""
+# fill: cover the screen, cropping the overflow. fit: whole picture, colour around it.
+# center: original size, colour around it (cropped if larger than the screen).
+wallpaper_mode = "fill"
+
+[clock]
+# 24-hour clock ("14:07") or 12-hour ("2:07 PM").
+h24 = true
+# Show the date next to the clock.
+show_date = true
+
+[preload]
+# Files or directories read once at start, at idle priority, to warm the page cache.
+# Set paths = [] to turn it off.
+paths = ["/usr/lib/chromium", "/opt/chromium.org/chromium"]
+
+[keyboard]
+# Defaults come from /etc/default/keyboard (XKBLAYOUT, XKBVARIANT, XKBOPTIONS, XKBMODEL);
+# anything set here overrides them.
+# layout = "us"   # the Settings applet sets or removes this key
+# variant = ""
+# options = "caps:escape"
+# model = "pc105"
+
+[menu]
+# Desktop-file ids to leave out of the start menu (apps that cannot run without X11).
+hide = ["gimp.desktop", "xsane.desktop", "xfce-display-settings.desktop", "xfce-mouse-settings.desktop", "xfce-keyboard-settings.desktop", "xfce-backdrop-settings.desktop", "xfce-workspaces-settings.desktop", "blueman-adapters.desktop"]
+
+[apps.override]
+# Replace the Exec line of a desktop entry. The community Chromium 156 needs software
+# compositing on this GPU (docs/hardware.md).
+"chromium-browser.desktop" = "/usr/bin/chromium-browser-stable --ozone-platform=wayland --disable-gpu"
+"org.chromium.Chromium.desktop" = "/usr/bin/chromium-browser-stable --ozone-platform=wayland --disable-gpu"
+
+[web]
+# Command for normal links. webroute appends the URL.
+# The Settings applet writes one of two commands here: the line below (Chromium 129) or
+# ["/usr/bin/chromium-browser-stable", "--ozone-platform=wayland", "--disable-gpu"] (Chromium 156).
+default_browser = ["/usr/bin/chromium", "--ozone-platform=wayland"]
+# Command for links whose host is in video_sites. webroute appends the URL.
+video_browser = ["/usr/bin/chromium", "--ozone-platform=wayland"]
+# Hosts that open in video_browser. Subdomains match too (m.youtube.com).
+video_sites = ["youtube.com", "youtu.be", "vimeo.com", "twitch.tv", "dailymotion.com"]

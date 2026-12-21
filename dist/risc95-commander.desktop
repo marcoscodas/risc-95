@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=RISC-95 File Commander
+Comment=Two-panel file browser
+Exec=/usr/local/bin/risc95-commander %f
+Icon=system-file-manager
+Terminal=false
+Categories=System;FileManager;
+MimeType=inode/directory;

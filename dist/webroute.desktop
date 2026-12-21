@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=webroute
+Comment=Open web links in the default or video browser
+Exec=/usr/local/bin/webroute %u
+Icon=web-browser
+Terminal=false
+NoDisplay=true
+Categories=Network;WebBrowser;
+MimeType=x-scheme-handler/http;x-scheme-handler/https;text/html;

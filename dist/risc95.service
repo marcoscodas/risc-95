@@ -1,0 +1,28 @@
+[Unit]
+Description=RISC-95 desktop
+# The seat only hands over the display on the active VT: risc95-vt.service makes tty1 active.
+Wants=risc95-vt.service
+# Ordered after logind only, not systemd-user-sessions (which waits for network.target, ~1.6 s here):
+# PAMName= opens a session without the auth stage, where pam_nologin sits (/etc/pam.d/login).
+After=systemd-logind.service dbus.service risc95-vt.service
+Conflicts=getty@tty1.service
+OnFailure=lightdm.service
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+User=eswin
+PAMName=login
+TTYPath=/dev/tty1
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+Environment=RISC95_LOG=info
+UtmpIdentifier=tty1
+ExecStart=/usr/local/bin/risc95 --backend drm
+Restart=on-failure
+# Restart without passing through "failed", so OnFailure= (lightdm) only runs once restarts are used up.
+RestartMode=direct
+
+[Install]
+WantedBy=graphical.target

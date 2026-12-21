@@ -1,0 +1,11 @@
+[package]
+name = "risc95-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+tiny-skia = "0.12"
+fontdue = "0.9"
+png = "0.18"

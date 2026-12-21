@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=RISC-95 Write
+Comment=Distraction-free Markdown writer
+Exec=/usr/local/bin/risc95-write %f
+Icon=accessories-text-editor
+Terminal=false
+Categories=Office;TextEditor;
+MimeType=text/markdown;text/plain;

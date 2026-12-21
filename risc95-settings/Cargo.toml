@@ -1,0 +1,23 @@
+[package]
+name = "risc95-settings"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "risc95_settings"
+path = "src/lib.rs"
+
+[[bin]]
+name = "risc95-settings"
+path = "src/main.rs"
+
+[dependencies]
+risc95-client = { path = "../risc95-client" }
+risc95-ui = { path = "../risc95-ui" }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+
+toml_edit = "0.22"
+
+
