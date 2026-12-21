@@ -17,7 +17,7 @@ It was built for the SiFive HiFive Premier P550 (ESWIN EIC7700, PowerVR GPU), wh
 
 - A P550 running ESWIN's Debian image, with its PowerVR driver packages
 - A current stable Rust toolchain ([rustup](https://rustup.rs))
-- About 10 minutes for the first build on the board
+- About 12 minutes for the first build on the board
 
 ```sh
 sudo apt install build-essential pkg-config libseat-dev libinput-dev libudev-dev \
